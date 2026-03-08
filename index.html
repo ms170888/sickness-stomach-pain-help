@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sickness & Stomach Pain Help</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --teal: #00BCD4;
+  --teal-light: #E0F7FA;
+  --teal-dark: #00838F;
+  --green: #66BB6A;
+  --green-light: #E8F5E9;
+  --blue: #42A5F5;
+  --blue-light: #E3F2FD;
+  --yellow: #FFD54F;
+  --yellow-light: #FFF8E1;
+  --orange: #FFA726;
+  --pink: #EC407A;
+  --pink-light: #FCE4EC;
+  --purple: #AB47BC;
+  --purple-light: #F3E5F5;
+  --bg: #F0FAFA;
+  --text: #2C3E50;
+  --card-shadow: 0 8px 32px rgba(0,188,212,0.15);
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+h1, h2, h3 { font-family: 'Fredoka One', cursive; }
+
+/* Floating background bubbles */
+.bg-bubbles {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.bg-bubbles span {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.08;
+  animation: float-up 20s infinite ease-in;
+}
+.bg-bubbles span:nth-child(1) { width: 80px; height: 80px; background: var(--teal); left: 5%; animation-delay: 0s; animation-duration: 18s; }
+.bg-bubbles span:nth-child(2) { width: 50px; height: 50px; background: var(--green); left: 15%; animation-delay: 2s; animation-duration: 22s; }
+.bg-bubbles span:nth-child(3) { width: 120px; height: 120px; background: var(--blue); left: 30%; animation-delay: 4s; animation-duration: 25s; }
+.bg-bubbles span:nth-child(4) { width: 60px; height: 60px; background: var(--pink); left: 50%; animation-delay: 1s; animation-duration: 20s; }
+.bg-bubbles span:nth-child(5) { width: 90px; height: 90px; background: var(--purple); left: 70%; animation-delay: 3s; animation-duration: 23s; }
+.bg-bubbles span:nth-child(6) { width: 40px; height: 40px; background: var(--yellow); left: 85%; animation-delay: 5s; animation-duration: 19s; }
+.bg-bubbles span:nth-child(7) { width: 70px; height: 70px; background: var(--orange); left: 95%; animation-delay: 6s; animation-duration: 21s; }
+
+@keyframes float-up {
+  0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.08; }
+  90% { opacity: 0.08; }
+  100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 50px 20px 30px;
+  position: relative;
+  z-index: 1;
+}
+.mascot {
+  font-size: 80px;
+  animation: bounce 2s ease-in-out infinite;
+  display: inline-block;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+.header h1 {
+  font-size: 2.5em;
+  color: var(--teal-dark);
+  margin: 10px 0;
+  text-shadow: 2px 2px 0 rgba(0,188,212,0.2);
+}
+.header p {
+  font-size: 1.3em;
+  color: #5f8a8f;
+  font-weight: 700;
+}
+
+/* Navigation */
+.nav-bar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 20px 30px;
+  position: relative;
+  z-index: 1;
+}
+.nav-btn {
+  background: white;
+  border: 3px solid var(--teal);
+  border-radius: 50px;
+  padding: 10px 22px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1em;
+  color: var(--teal-dark);
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+.nav-btn:hover, .nav-btn.active {
+  background: var(--teal);
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0,188,212,0.3);
+}
+
+/* Sections */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.section {
+  margin-bottom: 40px;
+  animation: fadeInUp 0.6s ease-out;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+  font-size: 2em;
+  text-align: center;
+  margin-bottom: 25px;
+  padding: 15px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.section-title.stomach { background: linear-gradient(135deg, #E0F7FA, #B2EBF2); color: var(--teal-dark); }
+.section-title.sickness { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); color: #2E7D32; }
+.section-title.facts { background: linear-gradient(135deg, #F3E5F5, #E1BEE7); color: #7B1FA2; }
+.section-title.tips { background: linear-gradient(135deg, #FFF8E1, #FFECB3); color: #F57F17; }
+
+/* Cards */
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+  border-left: 5px solid var(--teal);
+  cursor: default;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,188,212,0.2);
+}
+.card.green-border { border-left-color: var(--green); }
+.card.blue-border { border-left-color: var(--blue); }
+.card.pink-border { border-left-color: var(--pink); }
+.card.purple-border { border-left-color: var(--purple); }
+.card.orange-border { border-left-color: var(--orange); }
+.card.yellow-border { border-left-color: var(--yellow); }
+
+.card h3 {
+  font-size: 1.4em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.card h3 .emoji { font-size: 1.5em; }
+
+.card ul {
+  list-style: none;
+  padding: 0;
+}
+.card ul li {
+  padding: 6px 0 6px 30px;
+  position: relative;
+  font-size: 1.1em;
+  font-weight: 600;
+}
+.card ul li::before {
+  content: attr(data-icon);
+  position: absolute;
+  left: 0;
+  font-size: 1.2em;
+}
+.card p {
+  font-size: 1.1em;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+/* Collapsible sickness cards */
+.sickness-card {
+  cursor: pointer;
+}
+.sickness-card .card-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.sickness-card.open .card-body {
+  max-height: 500px;
+}
+.sickness-card h3::after {
+  content: '▼';
+  font-size: 0.6em;
+  margin-left: auto;
+  transition: transform 0.3s;
+  font-family: 'Nunito', sans-serif;
+}
+.sickness-card.open h3::after {
+  transform: rotate(180deg);
+}
+
+/* BRAT diet visual */
+.brat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+.brat-item {
+  text-align: center;
+  padding: 15px 10px;
+  background: var(--yellow-light);
+  border-radius: 15px;
+  transition: transform 0.2s;
+}
+.brat-item:hover { transform: scale(1.08); }
+.brat-item .brat-emoji { font-size: 2.5em; display: block; margin-bottom: 5px; }
+.brat-item span { font-weight: 800; color: #F57F17; }
+
+/* Fun Facts */
+.fact-card {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  align-items: center;
+  gap: 15px;
+}
+.fact-number {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.3em;
+  flex-shrink: 0;
+}
+
+/* Water Tracker */
+.water-tracker {
+  text-align: center;
+  padding: 20px;
+}
+.water-tracker h3 {
+  justify-content: center;
+  margin-bottom: 15px;
+}
+.glasses {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+.glass {
+  font-size: 2.5em;
+  cursor: pointer;
+  transition: all 0.3s;
+  filter: grayscale(100%);
+  opacity: 0.4;
+  user-select: none;
+}
+.glass.filled {
+  filter: grayscale(0%);
+  opacity: 1;
+  animation: pop 0.3s ease;
+}
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+.water-count {
+  font-size: 1.3em;
+  font-weight: 800;
+  color: var(--teal-dark);
+  margin-top: 10px;
+}
+.water-message {
+  font-size: 1.1em;
+  font-weight: 700;
+  margin-top: 5px;
+  min-height: 1.5em;
+}
+
+/* Breathing Exercise */
+.breathing-box {
+  text-align: center;
+  padding: 30px 20px;
+}
+.breath-circle {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), var(--green));
+  margin: 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.3em;
+  transition: transform 4s ease-in-out, background 4s ease-in-out;
+  box-shadow: 0 0 0 0 rgba(0,188,212,0.3);
+  cursor: pointer;
+}
+.breath-circle.inhale {
+  transform: scale(1.4);
+  box-shadow: 0 0 60px 20px rgba(0,188,212,0.3);
+  background: linear-gradient(135deg, var(--blue), var(--teal));
+}
+.breath-circle.hold {
+  transform: scale(1.4);
+  box-shadow: 0 0 40px 15px rgba(102,187,106,0.3);
+  background: linear-gradient(135deg, var(--green), var(--teal));
+}
+.breath-circle.exhale {
+  transform: scale(1);
+  box-shadow: 0 0 0 0 rgba(0,188,212,0);
+  background: linear-gradient(135deg, var(--teal), var(--green));
+}
+.breath-btn {
+  background: linear-gradient(135deg, var(--teal), var(--green));
+  color: white;
+  border: none;
+  padding: 12px 35px;
+  border-radius: 50px;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.2em;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.breath-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 20px rgba(0,188,212,0.3);
+}
+
+/* Avoid foods */
+.avoid-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.avoid-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  background: var(--pink-light);
+  border-radius: 12px;
+  font-weight: 700;
+}
+.avoid-item .emoji { font-size: 1.5em; }
+
+/* Fun stomach facts */
+.stomach-fact {
+  background: var(--blue-light);
+  padding: 15px 20px;
+  border-radius: 15px;
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 1.05em;
+}
+.stomach-fact .emoji { font-size: 1.8em; }
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 30px 20px;
+  font-size: 1em;
+  color: #90A4AE;
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .header h1 { font-size: 1.8em; }
+  .mascot { font-size: 60px; }
+  .section-title { font-size: 1.5em; }
+  .brat-grid { grid-template-columns: repeat(2, 1fr); }
+  .avoid-grid { grid-template-columns: 1fr; }
+  .nav-btn { padding: 8px 16px; font-size: 0.9em; }
+  .card { padding: 18px; }
+  .breath-circle { width: 140px; height: 140px; font-size: 1.1em; }
+  .glass { font-size: 2em; }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- Background Bubbles -->
+<div class="bg-bubbles">
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="mascot">🩺😊</div>
+  <h1>Sickness & Stomach Pain Help</h1>
+  <p>A fun guide to feeling better! 🌟</p>
+</header>
+
+<!-- Navigation -->
+<nav class="nav-bar">
+  <a href="#stomach" class="nav-btn active">🤢 Stomach Pain</a>
+  <a href="#sickness" class="nav-btn">🤧 Sicknesses</a>
+  <a href="#facts" class="nav-btn">🧠 Fun Facts</a>
+  <a href="#tips" class="nav-btn">💪 Feel Better</a>
+</nav>
+
+<div class="container">
+
+  <!-- ==================== STOMACH PAIN ==================== -->
+  <section id="stomach" class="section">
+    <div class="section-title stomach">🤢 Stomach Pain</div>
+
+    <div class="card reveal">
+      <h3><span class="emoji">🤔</span> Why Does Your Tummy Hurt?</h3>
+      <ul>
+        <li data-icon="🍕">You ate too much food (your tummy is saying "whoa, slow down!")</li>
+        <li data-icon="⚡">You ate too fast (your tummy needs time to work!)</li>
+        <li data-icon="😰">You feel nervous or stressed (butterflies in your belly!)</li>
+        <li data-icon="🚽">You need to go to the bathroom (your body is sending a signal!)</li>
+        <li data-icon="💨">You have gas (totally normal, everyone gets it!)</li>
+        <li data-icon="🥤">You drank too much soda or juice (the bubbles can upset your tummy)</li>
+      </ul>
+    </div>
+
+    <div class="card green-border reveal">
+      <h3><span class="emoji">✅</span> What Helps Your Tummy Feel Better</h3>
+      <ul>
+        <li data-icon="🛏️">Lie down on your side and rest</li>
+        <li data-icon="🧣">Put a warm cloth or heating pad on your tummy</li>
+        <li data-icon="💧">Sip warm water slowly (not cold, not too hot)</li>
+        <li data-icon="🚽">Try going to the bathroom (sometimes that's all you need!)</li>
+        <li data-icon="😴">Close your eyes and take deep breaths</li>
+        <li data-icon="🚶">Take a gentle walk (helps with gas!)</li>
+      </ul>
+    </div>
+
+    <div class="card yellow-border reveal">
+      <h3><span class="emoji">🍌</span> Foods That Help (The BRAT Diet!)</h3>
+      <p>When your tummy hurts, these four foods are super gentle and easy to digest. Doctors call it the BRAT diet!</p>
+      <div class="brat-grid">
+        <div class="brat-item">
+          <span class="brat-emoji">🍌</span>
+          <span>Bananas</span>
+        </div>
+        <div class="brat-item">
+          <span class="brat-emoji">🍚</span>
+          <span>Rice</span>
+        </div>
+        <div class="brat-item">
+          <span class="brat-emoji">🍞</span>
+          <span>Toast</span>
+        </div>
+        <div class="brat-item">
+          <span class="brat-emoji">🍎</span>
+          <span>Applesauce</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card pink-border reveal">
+      <h3><span class="emoji">🚫</span> Foods to AVOID When Your Tummy Hurts</h3>
+      <div class="avoid-grid">
+        <div class="avoid-item"><span class="emoji">🌶️</span> Spicy food</div>
+        <div class="avoid-item"><span class="emoji">🍬</span> Candy & sweets</div>
+        <div class="avoid-item"><span class="emoji">🥤</span> Soda & fizzy drinks</div>
+        <div class="avoid-item"><span class="emoji">🧀</span> Milk & cheese (dairy)</div>
+        <div class="avoid-item"><span class="emoji">🍟</span> Fried & greasy food</div>
+        <div class="avoid-item"><span class="emoji">🍊</span> Very sour/citrus fruits</div>
+      </div>
+    </div>
+
+    <div class="card blue-border reveal">
+      <h3><span class="emoji">🤩</span> Fun Facts About Your Stomach!</h3>
+      <div class="stomach-fact"><span class="emoji">🔬</span> Your stomach makes a brand new lining every 3 to 4 days!</div>
+      <div class="stomach-fact" style="margin-top:10px"><span class="emoji">🎵</span> Stomach growling is called "borborygmi" (try saying THAT 3 times fast!)</div>
+      <div class="stomach-fact" style="margin-top:10px"><span class="emoji">📏</span> Your small intestine is about 22 feet long. That's as long as a school bus!</div>
+    </div>
+  </section>
+
+  <!-- ==================== COMMON SICKNESSES ==================== -->
+  <section id="sickness" class="section">
+    <div class="section-title sickness">🤧 Common Sicknesses</div>
+
+    <div class="card sickness-card reveal" onclick="this.classList.toggle('open')">
+      <h3><span class="emoji">🤧</span> Cold (Runny Nose & Sneezing)</h3>
+      <div class="card-body">
+        <ul>
+          <li data-icon="💤">Rest, rest, rest! Your body needs energy to fight.</li>
+          <li data-icon="🍲">Chicken soup is actually proven to help!</li>
+          <li data-icon="🧻">Keep tissues nearby (blow, don't sniff!)</li>
+          <li data-icon="💧">Drink lots of water and warm drinks</li>
+          <li data-icon="⏰">It usually goes away in about a week. Hang in there!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card sickness-card green-border reveal" onclick="this.classList.toggle('open')">
+      <h3><span class="emoji">🤒</span> Flu (Feeling REALLY Sick)</h3>
+      <div class="card-body">
+        <ul>
+          <li data-icon="😴">Sleep as much as you can (your body heals while you sleep!)</li>
+          <li data-icon="💧">Drink water, juice, and warm soup</li>
+          <li data-icon="🧣">Stay warm and cozy under blankets</li>
+          <li data-icon="🌡️">You might have a fever too (that means your body is fighting!)</li>
+          <li data-icon="👨‍👩‍👦">Tell a grown up how you feel so they can help</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card sickness-card orange-border reveal" onclick="this.classList.toggle('open')">
+      <h3><span class="emoji">😣</span> Sore Throat</h3>
+      <div class="card-body">
+        <ul>
+          <li data-icon="🍯">Warm water with honey soothes your throat (honey is magic!)</li>
+          <li data-icon="🍦">Popsicles can actually help! (Best medicine ever, right?)</li>
+          <li data-icon="🤫">Rest your voice. Whisper or write notes instead!</li>
+          <li data-icon="🫖">Warm tea with honey is great too</li>
+          <li data-icon="🍬">Throat lozenges (ask a grown up first!)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card sickness-card blue-border reveal" onclick="this.classList.toggle('open')">
+      <h3><span class="emoji">🤕</span> Headache</h3>
+      <div class="card-body">
+        <ul>
+          <li data-icon="💧">Drink water! You might just be dehydrated!</li>
+          <li data-icon="😌">Rest your eyes. Look away from screens for a while.</li>
+          <li data-icon="🔅">Dim the lights or go to a quiet, dark room</li>
+          <li data-icon="🧊">A cool cloth on your forehead feels amazing</li>
+          <li data-icon="😴">Take a nap. Headaches often go away after sleep!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card sickness-card pink-border reveal" onclick="this.classList.toggle('open')">
+      <h3><span class="emoji">🌡️</span> Fever (Feeling Hot)</h3>
+      <div class="card-body">
+        <ul>
+          <li data-icon="🧊">Put a cool, damp cloth on your forehead</li>
+          <li data-icon="😴">Rest and sleep as much as you can</li>
+          <li data-icon="💧">Drink LOTS of water (your body needs extra when it's hot)</li>
+          <li data-icon="🦸">Your body is being a superhero! Fever = fighting germs!</li>
+          <li data-icon="👨‍👩‍👦">Always tell a grown up so they can check on you</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card sickness-card purple-border reveal" onclick="this.classList.toggle('open')">
+      <h3><span class="emoji">😷</span> Cough</h3>
+      <div class="card-body">
+        <ul>
+          <li data-icon="🍯">A spoonful of honey helps calm your cough</li>
+          <li data-icon="🫖">Warm drinks soothe your throat</li>
+          <li data-icon="🧍">Sit up straight or prop up pillows when lying down</li>
+          <li data-icon="💧">Stay hydrated (water, water, water!)</li>
+          <li data-icon="💪">Cough into your elbow, not your hands (be a germ stopper!)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FUN HEALTH FACTS ==================== -->
+  <section id="facts" class="section">
+    <div class="section-title facts">🧠 Fun Health Facts for Kids</div>
+
+    <div class="card purple-border fact-card reveal">
+      <div class="fact-number">1</div>
+      <p>🔥 Your stomach acid is SO strong it can dissolve metal! Don't worry though, your stomach has a special lining that protects it.</p>
+    </div>
+
+    <div class="card pink-border fact-card reveal">
+      <div class="fact-number">2</div>
+      <p>💦 You make about 1 liter of saliva (spit) every single day. That's enough to fill two big water bottles in just two days!</p>
+    </div>
+
+    <div class="card blue-border fact-card reveal">
+      <div class="fact-number">3</div>
+      <p>🤧 Sneezes travel at about 100 miles per hour! That's faster than most cars on the highway!</p>
+    </div>
+
+    <div class="card green-border fact-card reveal">
+      <div class="fact-number">4</div>
+      <p>🦠 Your body has MORE bacteria than human cells! But don't worry, most of them are friendly helpers that keep you healthy.</p>
+    </div>
+
+    <div class="card orange-border fact-card reveal">
+      <div class="fact-number">5</div>
+      <p>😂 Laughing is actually good medicine! It boosts your immune system and releases feel good chemicals in your brain.</p>
+    </div>
+
+    <div class="card reveal fact-card">
+      <div class="fact-number">6</div>
+      <p>😴 Sleep is when your body does MOST of its healing. That's why you feel sleepy when you're sick. Your body is telling you to rest!</p>
+    </div>
+
+    <div class="card purple-border fact-card reveal">
+      <div class="fact-number">7</div>
+      <p>👃 Your nose can remember about 50,000 different smells! It's like having a super computer in your face.</p>
+    </div>
+
+    <div class="card pink-border fact-card reveal">
+      <div class="fact-number">8</div>
+      <p>💀 You are born with about 300 bones, but by the time you're a grown up, you only have 206! Some of them fuse together as you grow.</p>
+    </div>
+
+    <div class="card blue-border fact-card reveal">
+      <div class="fact-number">9</div>
+      <p>⚡ Your brain uses about 20% of all the energy from the food you eat. It's the hungriest organ in your body!</p>
+    </div>
+
+    <div class="card green-border fact-card reveal">
+      <div class="fact-number">10</div>
+      <p>❤️ Your heart beats about 100,000 times every single day! That's over 36 million times a year. What a champ!</p>
+    </div>
+  </section>
+
+  <!-- ==================== FEEL BETTER TIPS ==================== -->
+  <section id="tips" class="section">
+    <div class="section-title tips">💪 Feel Better Tips</div>
+
+    <!-- Water Tracker -->
+    <div class="card yellow-border water-tracker reveal">
+      <h3><span class="emoji">💧</span> Water Tracker</h3>
+      <p>Click each glass when you drink water today! Try to drink 8 glasses! 🎯</p>
+      <div class="glasses" id="waterGlasses">
+        <span class="glass" onclick="toggleGlass(0)">🥛</span>
+        <span class="glass" onclick="toggleGlass(1)">🥛</span>
+        <span class="glass" onclick="toggleGlass(2)">🥛</span>
+        <span class="glass" onclick="toggleGlass(3)">🥛</span>
+        <span class="glass" onclick="toggleGlass(4)">🥛</span>
+        <span class="glass" onclick="toggleGlass(5)">🥛</span>
+        <span class="glass" onclick="toggleGlass(6)">🥛</span>
+        <span class="glass" onclick="toggleGlass(7)">🥛</span>
+      </div>
+      <div class="water-count" id="waterCount">0 / 8 glasses 💧</div>
+      <div class="water-message" id="waterMessage"></div>
+    </div>
+
+    <div class="card green-border reveal">
+      <h3><span class="emoji">😴</span> Rest & Sleep</h3>
+      <ul>
+        <li data-icon="🌙">Your body heals the MOST when you sleep</li>
+        <li data-icon="📵">Put away screens 30 minutes before bed</li>
+        <li data-icon="📚">Read a book or listen to a calm story instead</li>
+        <li data-icon="🧸">Hug a stuffed animal. It actually helps you relax!</li>
+      </ul>
+    </div>
+
+    <div class="card orange-border reveal">
+      <h3><span class="emoji">🍎</span> Eat Healthy Snacks</h3>
+      <ul>
+        <li data-icon="🍌">Bananas give you energy and are gentle on your tummy</li>
+        <li data-icon="🥣">Oatmeal with honey is warm and soothing</li>
+        <li data-icon="🥕">Carrots and cucumbers are crunchy and full of vitamins</li>
+        <li data-icon="🫐">Berries are packed with things that help your body fight sickness</li>
+      </ul>
+    </div>
+
+    <div class="card blue-border reveal">
+      <h3><span class="emoji">😂</span> Watch Something Funny!</h3>
+      <p>Laughter really IS the best medicine! When you laugh, your body releases happy chemicals called endorphins. They help you feel better AND help your immune system fight germs. So put on your favorite funny show!</p>
+    </div>
+
+    <div class="card pink-border reveal">
+      <h3><span class="emoji">🗣️</span> Tell a Grown Up How You Feel</h3>
+      <ul>
+        <li data-icon="💬">Say WHERE it hurts (point to the spot!)</li>
+        <li data-icon="📊">Say HOW MUCH it hurts (a little? a lot? the worst ever?)</li>
+        <li data-icon="⏰">Say WHEN it started</li>
+        <li data-icon="🔄">Say if anything makes it better or worse</li>
+      </ul>
+      <p style="margin-top:10px; color: var(--pink);">Remember: Grown ups WANT to help you. Never be afraid to tell them! 💕</p>
+    </div>
+
+    <!-- Breathing Exercise -->
+    <div class="card purple-border breathing-box reveal">
+      <h3 style="justify-content:center"><span class="emoji">🌬️</span> Breathing Exercise</h3>
+      <p>Deep breathing helps your body relax and feel better. Try it!</p>
+      <div class="breath-circle" id="breathCircle">
+        Press Start!
+      </div>
+      <button class="breath-btn" id="breathBtn" onclick="startBreathing()">🌬️ Start Breathing</button>
+      <p id="breathRound" style="margin-top:10px; font-weight:800; color: var(--purple);"></p>
+    </div>
+  </section>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  Made with 💕 to help kids feel better!<br>
+  Remember: You are strong, you are brave, and you WILL feel better! 🌈
+</div>
+
+<script>
+// Water Tracker
+const waterMessages = [
+  "",
+  "Great start! Keep going! 🌟",
+  "Awesome! 2 glasses down! 💪",
+  "You're doing great! 3 glasses! 🎉",
+  "Halfway there! Keep sipping! 🥳",
+  "5 glasses! You're a water champion! 🏆",
+  "Almost there! 6 glasses! 💦",
+  "7 glasses! One more to go! 🌊",
+  "🎊 YOU DID IT! 8 glasses! Super hydrated! 🦸‍♂️💧"
+];
+
+let waterCount = 0;
+const glasses = document.querySelectorAll('.glass');
+
+function toggleGlass(index) {
+  if (glasses[index].classList.contains('filled')) {
+    glasses[index].classList.remove('filled');
+    waterCount--;
+  } else {
+    glasses[index].classList.add('filled');
+    waterCount++;
+  }
+  document.getElementById('waterCount').textContent = waterCount + ' / 8 glasses 💧';
+  document.getElementById('waterMessage').textContent = waterMessages[waterCount] || "";
+}
+
+// Breathing Exercise
+let breathingInterval = null;
+let breathingTimeout = null;
+let isBreathing = false;
+
+function startBreathing() {
+  const circle = document.getElementById('breathCircle');
+  const btn = document.getElementById('breathBtn');
+  const roundText = document.getElementById('breathRound');
+
+  if (isBreathing) {
+    stopBreathing();
+    return;
+  }
+
+  isBreathing = true;
+  btn.textContent = '⏹️ Stop';
+  let round = 0;
+  const totalRounds = 3;
+
+  function doRound() {
+    if (round >= totalRounds || !isBreathing) {
+      stopBreathing();
+      roundText.textContent = '✨ Great job! You completed all 3 rounds! ✨';
+      return;
+    }
+
+    round++;
+    roundText.textContent = 'Round ' + round + ' of ' + totalRounds;
+
+    // Breathe In (4 sec)
+    circle.className = 'breath-circle inhale';
+    circle.textContent = 'Breathe In... 🌬️';
+
+    breathingTimeout = setTimeout(() => {
+      // Hold (4 sec)
+      circle.className = 'breath-circle hold';
+      circle.textContent = 'Hold... ✋';
+
+      breathingTimeout = setTimeout(() => {
+        // Breathe Out (4 sec)
+        circle.className = 'breath-circle exhale';
+        circle.textContent = 'Breathe Out... 😌';
+
+        breathingTimeout = setTimeout(() => {
+          doRound();
+        }, 4000);
+      }, 4000);
+    }, 4000);
+  }
+
+  doRound();
+}
+
+function stopBreathing() {
+  isBreathing = false;
+  const circle = document.getElementById('breathCircle');
+  const btn = document.getElementById('breathBtn');
+  circle.className = 'breath-circle';
+  circle.textContent = 'Press Start!';
+  btn.textContent = '🌬️ Start Breathing';
+  clearTimeout(breathingTimeout);
+}
+
+// Scroll Reveal
+function revealOnScroll() {
+  const reveals = document.querySelectorAll('.reveal');
+  reveals.forEach(el => {
+    const windowHeight = window.innerHeight;
+    const elementTop = el.getBoundingClientRect().top;
+    const revealPoint = 120;
+    if (elementTop < windowHeight - revealPoint) {
+      el.classList.add('visible');
+    }
+  });
+}
+
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', revealOnScroll);
+
+// Smooth scroll for nav
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// Update active nav on scroll
+window.addEventListener('scroll', () => {
+  const sections = document.querySelectorAll('.section');
+  let current = '';
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 200;
+    if (window.scrollY >= sectionTop) {
+      current = section.getAttribute('id');
+    }
+  });
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.classList.remove('active');
+    if (btn.getAttribute('href') === '#' + current) {
+      btn.classList.add('active');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
